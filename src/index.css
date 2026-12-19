@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode: crisp financial print counterpart */
+:root {
+  color-scheme: light;
+  --mt-bg: #F6F6F3;
+  --mt-sidebar: #EFEFE9;
+  --mt-card: #FFFFFF;
+  --mt-elevated: #E8E8E1;
+  --mt-border: #D7D7CE;
+  --mt-border-subtle: #E6E6DE;
+  --mt-text: #141517;
+  --mt-muted: #5E626A;
+  --mt-accent: #2D4ED8;
+  --mt-accent-soft: rgba(45, 78, 216, 0.09);
+  --mt-selected-row: #E8EEFC;
+  --mt-accent-fg: #FFFFFF;
+  --mt-secondary: #475569;
+  --mt-green: #15803D;
+  --mt-red: #DC2626;
+  /* Single unified accent across all pages */
+  --mt-purple: var(--mt-accent);
+  --mt-cyan: var(--mt-accent);
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Primary committed aesthetic: Dark, terminal-adjacent scouting desk */
+.dark {
+  color-scheme: dark;
+  --mt-bg: #0B0C0E;
+  --mt-sidebar: #101216;
+  --mt-card: #14171C;
+  --mt-elevated: #1B1F27;
+  --mt-border: #252A34;
+  --mt-border-subtle: #1C2028;
+  --mt-text: #ECEFF4;
+  --mt-muted: #8A92A0;
+  --mt-accent: #688BFF;
+  --mt-accent-soft: rgba(104, 139, 255, 0.13);
+  --mt-selected-row: #171F33;
+  --mt-accent-fg: #0B0C0E;
+  --mt-secondary: #94A3B8;
+  --mt-green: #22C55E;
+  --mt-red: #EF4444;
+  /* Single unified accent across all pages */
+  --mt-purple: var(--mt-accent);
+  --mt-cyan: var(--mt-accent);
+}
+
+html,
+body {
+  background-color: var(--mt-bg);
+  color: var(--mt-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-body);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Characterful heading face scoped strictly to page titles and hero number */
+h1,
+h1.font-display,
+.font-page-title {
+  font-family: var(--font-title);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-hero-number,
+.font-hero-number .font-mono-tabular {
+  font-family: var(--font-title);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.025em;
+}
+
+/* Consistent focus rings strictly for keyboard navigation (:focus-visible only) */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mt-accent);
+  outline-offset: 1px;
+}
+
+/* Full-row hover highlight for dense scouting tables (including sticky pinned cells) */
+.mt-table-row,
+.mt-table-row > td {
+  transition: background-color 120ms ease;
+}
+
+.mt-table-row:hover,
+.mt-table-row:hover > td {
+  background-color: var(--mt-elevated);
+}
+
+/* Custom restrained scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mt-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mt-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
